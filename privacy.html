@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy — Olympus Training Log</title>
+<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:#222}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:#8A6A2C}</style>
+</head>
+<body>
+<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages (Settings → Pages → Source: main / docs). Then paste that URL into Play Console › App content › Privacy policy and App Store Connect › App Information › Privacy Policy URL.</em></p>
+<div id="policy">Loading…</div>
+<script>
+fetch('../PRIVACY-POLICY.md').then(r=>r.text()).then(md=>{
+  // minimal md → html (headings + paragraphs)
+  let html=md
+    .replace(/^# (.+)$/gm,'<h1>$1</h1>')
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n\n/g,'</p><p>')
+    .replace(/^- (.+)$/gm,'<li>$1</li>');
+  html='<p>'+html+'</p>';
+  html=html.replace(/(<li>.*<\/li>)/gs, m=>'<ul>'+m+'</ul>');
+  document.getElementById('policy').innerHTML=html;
+});
+</script>
+</body>
+</html>
