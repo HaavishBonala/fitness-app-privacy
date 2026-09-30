@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Olympus Training Log</title>
 <style>
-:root{--ink:#E4DFD9;--panel:#EFECE6;--line:#C6BFB3;--bone:#282E25;--dim:#545B51;--bronze:#8A6A2C;--bronze-hi:#5D4413}
+:root{--ink:#E4DFD9;--panel:#EFECE6;--line:#C6BFB3;--bone:#282E25;--dim:#545B51;--bronze:#8A6A2C;--bronze-hi:#5D4413;--focus:#5D4413}
+@media (prefers-color-scheme:dark){:root{--ink:#1C211D;--panel:#282E25;--line:#4A524A;--bone:#E4DFD9;--dim:#B7B0A4;--bronze:#C9A254;--bronze-hi:#E0BE74;--focus:#E0BE74}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.6 system-ui,-apple-system,sans-serif;background:var(--ink);color:var(--bone);max-width:720px;margin:0 auto;padding:40px 20px}
 h1{font-family:Georgia,serif;letter-spacing:.34em;text-transform:uppercase;font-size:28px}
@@ -14,13 +16,20 @@ h1 b{color:var(--bronze)}
 .meander{height:14px;margin:18px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
 .meander::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--bronze) 0 11px,transparent 11px 22px);opacity:.5}
 a{color:var(--bronze-hi)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .card{background:var(--panel);border:1px solid var(--line);padding:18px;margin:14px 0}
 small{color:var(--dim)}
+.bronze{color:var(--bronze)}
+footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus-visible{width:auto;height:auto;clip:auto;padding:10px 16px;background:var(--focus);color:var(--ink);font-weight:700;outline:3px solid var(--focus);outline-offset:2px}
 </style>
 </head>
 <body>
-<h1>OLYM<b>P</b>US</h1>
-<div class="tag">Strength · Structure · Stamina</div>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+<h1>OLYM<span class="bronze">P</span>US</h1>
+<p class="tag">Strength · Structure · Stamina</p>
 <div class="meander"></div>
 <div class="card">
 <strong>Olympus Training Log — offline-first hypertrophy tracker.</strong><br>
@@ -33,8 +42,7 @@ Plan sessions, log sets mid-workout, track PRs and volume. Fully offline. No acc
 <a href="privacy-static.html">Privacy Policy (static, no JavaScript)</a> — identical text, renders with scripting disabled.<br>
 <a href="./PRIVACY-POLICY.md">PRIVACY-POLICY.md (raw)</a><br>
 </div>
-<div class="card">
-<small>To publish: GitHub → Settings → Pages → Source: <code>main</code> / root. Your URL will be <code>https://&lt;username&gt;.github.io/fitness-app-privacy/</code>. Paste <code>.../privacy.html</code> into Play Console › App content › Privacy policy and App Store Connect › App Privacy.</small>
-</div>
+</main>
+<footer><p><small>Olympus Training Log &middot; offline-first hypertrophy tracker</small></p></footer>
 </body>
 </html>

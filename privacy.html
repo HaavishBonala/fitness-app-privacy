@@ -3,19 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Privacy Policy &mdash; Olympus Training Log</title>
-<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:#222}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:#8A6A2C}
+<style>
+:root{--bg:#fff;--ink:#222;--muted:#555;--panel:#f4f0e5;--line:#C6BFB3;--bronze:#8A6A2C;--bronze-hi:#5D4413;--focus:#5D4413}
+@media (prefers-color-scheme:dark){:root{--bg:#1C211D;--ink:#E4DFD9;--muted:#B7B0A4;--panel:#282E25;--line:#4A524A;--bronze:#C9A254;--bronze-hi:#E0BE74;--focus:#E0BE74}}
+body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:var(--ink);background:var(--bg)}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:var(--bronze-hi)}
+footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus-visible{width:auto;height:auto;clip:auto;padding:10px 16px;background:var(--focus);color:var(--bg);font-weight:700;outline:3px solid var(--focus);outline-offset:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* Busy placeholder: a spinner rather than the word "Loading", so a failed fetch
    can never leave a half-loaded state sitting on a page a store reviewer reads. */
-#policy[aria-busy="true"]::before{content:"";display:block;width:18px;height:18px;margin:24px 0;border:2px solid #C6BFB3;border-top-color:#8A6A2C;border-radius:50%;animation:policy-spin .8s linear infinite}
+#policy[aria-busy="true"]::before{content:"";display:block;width:18px;height:18px;margin:24px 0;border:2px solid var(--line);border-top-color:var(--bronze);border-radius:50%;animation:policy-spin .8s linear infinite}
 @keyframes policy-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){#policy[aria-busy="true"]::before{animation:none}}
-#policy code{background:#f4f0e5;padding:2px 6px;font:12px ui-monospace, SFMono-Regular, Menlo, monospace}
-#policy ul{margin:8px 0 8px 18px}#policy li{margin:4px 0}</style>
+#policy code{background:var(--panel);padding:2px 6px;font:12px ui-monospace, SFMono-Regular, Menlo, monospace}
+#policy ul{margin:8px 0 8px 18px}#policy li{margin:4px 0}
+#policy em{color:var(--muted)}</style>
 </head>
 <body>
-<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app-privacy/privacy.html</code> via GitHub Pages (Settings &rarr; Pages &rarr; Source: main / root). Then paste that URL into Play Console &rsaquo; App content &rsaquo; Privacy policy and App Store Connect &rsaquo; App Information &rsaquo; Privacy Policy URL.</em></p>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
 <div id="policy" role="region" aria-label="Privacy policy" aria-busy="true"></div>
+</main>
+<footer><p><small>Olympus Training Log &middot; <a href="index.html">Home</a> &middot; <a href="privacy-static.html">Static copy (no JavaScript)</a></small></p></footer>
 <script>
 // BLOCKER: replace before publishing. This is the only occurrence of the
 // contact address in this file, and it is an RFC 2606 reserved placeholder, not
@@ -84,12 +96,7 @@ above.</p>
 <p>Questions about this policy: contact the developer through the store
 listing, or at
 <strong id="contact-email" data-constant="CONTACT_EMAIL">${CONTACT_EMAIL}</strong> (replace with your
-public contact before publishing — Play Console requires an email).</p>
-<p><em>Hosting: publish this file at a public HTTPS URL (e.g.
-<code>https://&lt;you&gt;.github.io/fitness-app-privacy/privacy.html</code> via GitHub Pages,
-whose source branch for this repository is <code>main</code> / root) and paste that URL
-into Play Console › App content › Privacy policy and App Store Connect ›
-App Information › Privacy Policy URL.</em></p>`;
+public contact before publishing — Play Console requires an email).</p>`;
 
 // Block-aware Markdown -> HTML for the live-fetch path. The previous converter
 // was line-based: it wrapped runs of <li> in a single <ul> opened only after

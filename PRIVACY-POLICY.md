@@ -73,8 +73,6 @@ listing, or at <!-- BLOCKER: replace before publishing --> <!-- Named constant C
 **olympus-training-log@example.com** (replace with your
 public contact before publishing — Play Console requires an email).
 
-_Hosting: publish this file at a public HTTPS URL (e.g.
-`https://<you>.github.io/fitness-app-privacy/privacy.html` via GitHub Pages,
-whose source branch for this repository is `main` / root) and paste that URL
-into Play Console › App content › Privacy policy and App Store Connect ›
-App Information › Privacy Policy URL._
+<!-- The hosting and store-submission runbook that used to live at the end of
+     this document has moved to README.md. It is deployment instruction, not
+     policy, and this file is linked to store reviewers as the raw text. -->
