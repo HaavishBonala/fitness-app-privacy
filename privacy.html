@@ -3,25 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy — Olympus Training Log</title>
-<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:#222}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:#8A6A2C}</style>
+<title>Privacy Policy &mdash; Olympus Training Log</title>
+<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:#222}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:#8A6A2C}
+/* Busy placeholder: a spinner rather than the word "Loading", so a failed fetch
+   can never leave the words "Loading..." sitting on a page a store reviewer reads. */
+#policy[aria-busy="true"]::before{content:"";display:block;width:18px;height:18px;margin:24px 0;border:2px solid #C6BFB3;border-top-color:#8A6A2C;border-radius:50%;animation:policy-spin .8s linear infinite}
+@keyframes policy-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){#policy[aria-busy="true"]::before{animation:none}}
+#policy code{background:#f4f0e5;padding:2px 6px;font:12px ui-monospace, SFMono-Regular, Menlo, monospace}
+#policy ul{margin:8px 0 8px 18px}#policy li{margin:4px 0}</style>
 </head>
 <body>
-<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages (Settings → Pages → Source: main / docs). Then paste that URL into Play Console › App content › Privacy policy and App Store Connect › App Information › Privacy Policy URL.</em></p>
-<div id="policy">Loading…</div>
+<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages (Settings &rarr; Pages &rarr; Source: main / docs). Then paste that URL into Play Console &rsaquo; App content &rsaquo; Privacy policy and App Store Connect &rsaquo; App Information &rsaquo; Privacy Policy URL.</em></p>
+<div id="policy" role="region" aria-label="Privacy policy" aria-busy="true"></div>
 <script>
-fetch('../PRIVACY-POLICY.md').then(r=>r.text()).then(md=>{
-  // minimal md → html (headings + paragraphs)
-  let html=md
-    .replace(/^# (.+)$/gm,'<h1>$1</h1>')
-    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
-    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\n\n/g,'</p><p>')
-    .replace(/^- (.+)$/gm,'<li>$1</li>');
-  html='<p>'+html+'</p>';
-  html=html.replace(/(<li>.*<\/li>)/gs, m=>'<ul>'+m+'</ul>');
-  document.getElementById('policy').innerHTML=html;
-});
+// The policy text, rendered from PRIVACY-POLICY.md by a real Markdown renderer
+// (python-markdown) at authoring time. This is the fallback when the fetch
+// below cannot complete. It is deliberately a copy and not a link: a privacy
+// page that renders a 404 error body, or nothing at all, is the failure this
+// file exists to prevent.
+const INLINE_POLICY_HTML = `<h1>Privacy Policy — Olympus Training Log</h1>
+<p><em>Effective date: 24 August 2026</em></p>
+<p>Olympus Training Log ("the app") is an offline training journal.</p>
+<p><strong>We collect nothing. We transmit nothing. We see nothing.</strong></p>
+<h2>What the app stores</h2>
+<p>Everything you record — sessions, exercises, body-weight entries, runs,
+stretch logs, custom routines and settings — is written to storage that
+lives only on your device (IndexedDB inside the app's own sandbox). It
+never leaves your device unless <strong>you</strong> choose to export it.</p>
+<h2>What the app sends over the network</h2>
+<p>Almost nothing, and never your data:</p>
+<ul>
+<li>On first launches with a connection, the app fetches its display fonts
+  (Cinzel, Archivo, IBM Plex Mono) from Google Fonts. If the request
+  fails or you are offline, built-in fallback fonts are used and nothing
+  about your usage is recorded by the app.</li>
+<li>Tapping "Watch demo" on an exercise opens YouTube in your browser or
+  the system browser. That visit is governed by Google's policies, not
+  ours, and happens only when you tap it.</li>
+</ul>
+<p>There are no analytics SDKs, no advertising, no crash-reporting services,
+no tracking of any kind in either the Android or iOS app.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Android — Vibrate</strong>: so rest-timer alerts and set-confirmations can be
+  felt with the phone face-down on a bench. Can be denied; the app then
+  falls back to visual alerts only.</li>
+<li>No location, camera, microphone, contacts, or storage-scan permissions
+  are requested. Exports are handed to the system share sheet; imports
+  are files you pick.</li>
+</ul>
+<h2>Backups and deletion</h2>
+<ul>
+<li><strong>Backup</strong>: History › "Export backup (JSON)" writes a complete copy of
+  everything to a file you choose where to keep.</li>
+<li><strong>Delete</strong>: History › "Erase all data" permanently removes every record
+  from the device immediately, with no server copy to linger anywhere.</li>
+</ul>
+<p>Uninstalling the app also removes all app data from the device through
+the operating system's normal uninstall process.</p>
+<h2>Children</h2>
+<p>The app contains no content directed at children, collects no data from
+anyone, and shows no third-party content beyond optional YouTube demo
+links tapped explicitly by the user.</p>
+<h2>Changes</h2>
+<p>If a future version ever changes any of the above, this document will be
+updated and the change will ship with a version bump — the offline-first,
+no-collection guarantee will not be traded away quietly.</p>
+<h2>Health data</h2>
+<p>The app does not access Health Connect (Android), HealthKit (iOS), step
+counters, or any other health-data API. Body weight, run times and
+training volume you type in are stored only on-device as described
+above.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: contact the developer through the store
+listing, or at <strong>olympus-training-log@example.com</strong> (replace with your
+public contact before publishing — Play Console requires an email).</p>
+<p><em>Hosting: publish this file at a public HTTPS URL (e.g.
+<code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages) and
+paste that URL into Play Console › App content › Privacy policy and
+App Store Connect › App Information › Privacy Policy URL.</em></p>`;
+
+// Block-aware Markdown -> HTML for the live-fetch path. The previous converter
+// was line-based: it wrapped runs of <li> in a single <ul> opened only after
+// the first item, so a list's continuation prose fell outside the list, and it
+// closed </p> that was never opened. This splits on blank lines and keeps a
+// list open until a non-list line ends it.
+function renderMarkdown(md) {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])_([^_]+)_/g, '$1<em>$2</em>');
+  const out = [];
+  let para = [];
+  let list = null;
+  const flushPara = () => { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } };
+  const flushList = () => { if (list) { out.push('<ul>' + list.map(t => '<li>' + inline(t) + '</li>').join('') + '</ul>'); list = null; } };
+  for (const raw of md.replace(/\r\n?/g, '\n').split('\n')) {
+    const line = raw.trim();
+    let m;
+    if (!line) { flushPara(); flushList(); continue; }
+    if ((m = /^(#{1,6})\s+(.*)$/.exec(line))) {
+      const level = m[1].length;
+      flushPara(); flushList();
+      out.push('<h' + level + '>' + inline(m[2]) + '</h' + level + '>');
+    } else if ((m = /^[-*]\s+(.*)$/.exec(line))) {
+      flushPara();
+      (list = list || []).push(m[1]);
+    } else if (list) {
+      list[list.length - 1] += ' ' + line;
+    } else {
+      para.push(line);
+    }
+  }
+  flushPara();
+  flushList();
+  return out.join('\n');
+}
+
+const policy = document.getElementById('policy');
+const show = html => { policy.innerHTML = html; policy.setAttribute('aria-busy', 'false'); };
+
+// './PRIVACY-POLICY.md', not '../PRIVACY-POLICY.md': this page is served from a
+// repository subpath (e.g. /fitness-app-privacy/), so '../' climbs out of the
+// served root, 404s, and the error body gets rendered as the policy.
+fetch('./PRIVACY-POLICY.md')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+  .then(md => show(renderMarkdown(md)))
+  .catch(() => show(INLINE_POLICY_HTML));
 </script>
 </body>
 </html>
