@@ -6,7 +6,7 @@
 <title>Privacy Policy &mdash; Olympus Training Log</title>
 <style>body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.6 system-ui, -apple-system, sans-serif;color:#222}h1{font-size:22px}h2{font-size:16px;margin-top:28px}a{color:#8A6A2C}
 /* Busy placeholder: a spinner rather than the word "Loading", so a failed fetch
-   can never leave the words "Loading..." sitting on a page a store reviewer reads. */
+   can never leave a half-loaded state sitting on a page a store reviewer reads. */
 #policy[aria-busy="true"]::before{content:"";display:block;width:18px;height:18px;margin:24px 0;border:2px solid #C6BFB3;border-top-color:#8A6A2C;border-radius:50%;animation:policy-spin .8s linear infinite}
 @keyframes policy-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){#policy[aria-busy="true"]::before{animation:none}}
@@ -14,9 +14,14 @@
 #policy ul{margin:8px 0 8px 18px}#policy li{margin:4px 0}</style>
 </head>
 <body>
-<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages (Settings &rarr; Pages &rarr; Source: main / docs). Then paste that URL into Play Console &rsaquo; App content &rsaquo; Privacy policy and App Store Connect &rsaquo; App Information &rsaquo; Privacy Policy URL.</em></p>
+<p><em>To publish: push this file to <code>https://&lt;you&gt;.github.io/fitness-app-privacy/privacy.html</code> via GitHub Pages (Settings &rarr; Pages &rarr; Source: main / root). Then paste that URL into Play Console &rsaquo; App content &rsaquo; Privacy policy and App Store Connect &rsaquo; App Information &rsaquo; Privacy Policy URL.</em></p>
 <div id="policy" role="region" aria-label="Privacy policy" aria-busy="true"></div>
 <script>
+// BLOCKER: replace before publishing. This is the only occurrence of the
+// contact address in this file, and it is an RFC 2606 reserved placeholder, not
+// a real inbox. Replace it with a monitored address and delete this comment.
+const CONTACT_EMAIL = "olympus-training-log@example.com";
+
 // The policy text, rendered from PRIVACY-POLICY.md by a real Markdown renderer
 // (python-markdown) at authoring time. This is the fallback when the fetch
 // below cannot complete. It is deliberately a copy and not a link: a privacy
@@ -77,12 +82,14 @@ training volume you type in are stored only on-device as described
 above.</p>
 <h2>Contact</h2>
 <p>Questions about this policy: contact the developer through the store
-listing, or at <strong>olympus-training-log@example.com</strong> (replace with your
+listing, or at
+<strong id="contact-email" data-constant="CONTACT_EMAIL">${CONTACT_EMAIL}</strong> (replace with your
 public contact before publishing — Play Console requires an email).</p>
 <p><em>Hosting: publish this file at a public HTTPS URL (e.g.
-<code>https://&lt;you&gt;.github.io/fitness-app/privacy</code> via GitHub Pages) and
-paste that URL into Play Console › App content › Privacy policy and
-App Store Connect › App Information › Privacy Policy URL.</em></p>`;
+<code>https://&lt;you&gt;.github.io/fitness-app-privacy/privacy.html</code> via GitHub Pages,
+whose source branch for this repository is <code>main</code> / root) and paste that URL
+into Play Console › App content › Privacy policy and App Store Connect ›
+App Information › Privacy Policy URL.</em></p>`;
 
 // Block-aware Markdown -> HTML for the live-fetch path. The previous converter
 // was line-based: it wrapped runs of <li> in a single <ul> opened only after
@@ -90,6 +97,10 @@ App Store Connect › App Information › Privacy Policy URL.</em></p>`;
 // closed </p> that was never opened. This splits on blank lines and keeps a
 // list open until a non-list line ends it.
 function renderMarkdown(md) {
+  // Drop raw HTML comments before escaping: PRIVACY-POLICY.md carries an
+  // adjacent BLOCKER comment next to the contact address, and escaping it
+  // instead of discarding it would print the comment as visible policy text.
+  md = md.replace(/<!--[\s\S]*?-->/g, '');
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const inline = s => esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')

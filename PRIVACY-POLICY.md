@@ -69,10 +69,12 @@ above.
 ## Contact
 
 Questions about this policy: contact the developer through the store
-listing, or at **olympus-training-log@example.com** (replace with your
+listing, or at <!-- BLOCKER: replace before publishing --> <!-- Named constant CONTACT_EMAIL. The address that follows is an RFC 2606 reserved placeholder, not a real inbox, and is the only occurrence of it in this file. privacy-static.html carries the same value once, as #contact-email; privacy.html carries it once, as the CONTACT_EMAIL constant. -->
+**olympus-training-log@example.com** (replace with your
 public contact before publishing — Play Console requires an email).
 
 _Hosting: publish this file at a public HTTPS URL (e.g.
-`https://<you>.github.io/fitness-app/privacy` via GitHub Pages) and
-paste that URL into Play Console › App content › Privacy policy and
-App Store Connect › App Information › Privacy Policy URL._
+`https://<you>.github.io/fitness-app-privacy/privacy.html` via GitHub Pages,
+whose source branch for this repository is `main` / root) and paste that URL
+into Play Console › App content › Privacy policy and App Store Connect ›
+App Information › Privacy Policy URL._
