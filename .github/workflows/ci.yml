@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No build or test harness by design (static privacy pages): link-check
+      # only, never a build. Checked from the served root, because on GitHub
+      # Pages a "../" href escapes the site and 404s even when the file
+      # exists one directory up in the repo.
+      # NOTE: this check is red until the Wave 1 link-repair todo lands
+      # (index.html still points at ../PRIVACY-POLICY.md and ../store-assets/*,
+      # which do not exist under the served root). That failure is the point:
+      # it must fail loudly, not pass trivially.
+      - run: python3 -c "import pathlib,re,sys; root=pathlib.Path('.').resolve(); broken=[(str(p),u) for p in sorted(pathlib.Path('.').glob('*.html')) for u in re.findall(r'''(?:href|src)=\"([^\"]+)\"''',p.read_text()) if not u.startswith(('#','mailto:','tel:','data:','http://','https://')) and ((not (root/u.split('#')[0]).resolve().is_relative_to(root)) or (not (root/u.split('#')[0]).exists()))]; print('broken:',broken); sys.exit(1 if broken else 0)"
